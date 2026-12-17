@@ -53,7 +53,7 @@ everywhere else. Before calling a feature done, walk this list and say which ent
 
 ## Verification (nothing is done until it is seen working)
 - Run every deterministic check: lint, format, types, tests, build. Use
-  `scripts/quality_gate.py`. The full verification gate, TDD and debugging rules are in
+  `<tools>/quality_gate.py`. The full verification gate, TDD and debugging rules are in
   `engineering-practices.md`.
 - Then verify at runtime from the user's side: drive the site in a browser, launch the
   desktop app, click through the stories. Return evidence (gate table, screenshots, logs),

@@ -62,7 +62,7 @@ Reply e.g. "1A 2B", or "go" for all recommended.
 Present it to the client as an HTML plan page (code-reviewer § C), not long Markdown.
 
 ## 5. Scaffold
-Run `scripts/scaffold.py` for the chosen template (it also generates design tokens from
+Run `<tools>/scaffold.py` for the chosen template (it also generates design tokens from
 DESIGN.md, and desktop projects get the agent-native CLI), then adapt it: rename, remove what the
 brief doesn't need, add the dependencies agreed in step 3. The first increment proves the
 skeleton end to end (app starts, one test passes, gate green) before features land.

@@ -154,5 +154,5 @@ Touch targets ≥ 44 × 44 px. Images use `srcset`/`sizes` with art-directed cro
 
 ## Iteration Guide
 1. Change one component at a time; reference tokens by name (`{colors.accent}`, `{rounded.pill}`).
-2. After editing tokens: `python <skill>/scripts/design_tokens.py DESIGN.md --lint` then regenerate.
+2. After editing tokens: `python <tools>/design_tokens.py DESIGN.md --lint` then regenerate.
 3. Add new variants as new entries; never hard-code a value in CSS/QSS.

@@ -1,15 +1,15 @@
 {
-  "name": "ai-company-marketplace",
-  "description": "Kamel Mohamed Kamel's marketplace: AI Company, a multi-agent dev team plugin that ships websites, web apps and Python desktop apps.",
+  "name": "kamel-ai-company-marketplace",
+  "description": "Kamel Mohamed Kamel's marketplace: Kamel AI Company, a multi-agent dev team plugin that ships websites, web apps and Python desktop apps.",
   "owner": {
     "name": "Kamel Mohamed Kamel",
     "email": "KamelMohamedKamel@yahoo.com"
   },
   "plugins": [
     {
-      "name": "ai-company",
+      "name": "kamel-ai-company",
       "source": "./",
-      "displayName": "AI Company: Multi-Agent Dev Team for Websites, Web Apps & Python Desktop Apps",
+      "displayName": "Kamel AI Company: Multi-Agent Dev Team for Websites, Web Apps & Python Desktop Apps",
       "description": "Multi-agent software development team for Claude Code: build, test, review and ship websites, landing pages, web apps (FastAPI) and Python desktop GUI apps (PySide6/Qt, Tkinter, installers). A delivery lead dispatches specialised subagents (product owner, architect, UI/UX designer, frontend, backend, desktop, QA testing, security review, DevOps CI/CD, tech writer, code reviewer) through quality gates, with project scaffolds, design-system tokens (DESIGN.md), lint/test gates, plus a studio for promo video (ffmpeg), 3D (Blender), research and desktop automation.",
       "author": {
         "name": "Kamel Mohamed Kamel",

@@ -25,7 +25,7 @@ T1 → T2 → T4 ; T3 (independent, parallel-safe with T2 in its own worktree)
   1. Failing test: `tests/test_x.py::test_rejects_blank_title`, expected failure: `ImportError`/`AssertionError` because …
   2. Implement: [what, with exact signatures/values]
   3. Passing: `pytest tests/test_x.py -q`
-- Verify: `python <skill>/scripts/quality_gate.py . --fast` → no FAIL; [runtime check]
+- Verify: `python <tools>/quality_gate.py . --fast` → no FAIL; [runtime check]
 - Done when: [observable result]
 
 ### Task 2: …

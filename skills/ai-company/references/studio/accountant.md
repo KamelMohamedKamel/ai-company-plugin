@@ -36,7 +36,7 @@ it rather than from memory.
   fresh-eyes work. On S jobs, wear the hats inline.
 - Give workers paths, not pasted file contents. Ask them to return a HANDOFF, not
   transcripts or full logs.
-- Run `scripts/quality_gate.py`. It keeps full tool logs in `.quality/` and returns only
+- Run `<tools>/quality_gate.py`. It keeps full tool logs in `.quality/` and returns only
   a table plus failure tails.
 - Cheapest search mode first; escalate only if results are thin.
 - No narration between tool calls; final answer = result first, no recap.

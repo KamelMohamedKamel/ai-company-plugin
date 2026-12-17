@@ -9,7 +9,7 @@ keys, nothing uploaded.
 1. **ffmpeg-skill installed** (41 stdlib-only scripts, FFmpeg 6.1+, Python 3.10+): use its
    scripts and `--json` documents as its SKILL.md says. Install only with the client's yes.
 2. **Native fallback**: the steps below, with plain ffmpeg/ffprobe and
-   `scripts/video_variants.py`.
+   `<tools>/video_variants.py`.
 
 ## Workflow order (from ffmpeg-skill, MIT)
 Probe what you plan from; prefer lossless (no re-encode when a cut, remux or audio-only
@@ -50,7 +50,7 @@ the designer decides.
 3. Burn in via `--subs` in the script below, or deliver as a soft track.
 
 ## 5. Platform versions
-`python3 scripts/video_variants.py IN.mp4 --out outdir [--subs subs.srt] [--mode crop|blur]`
+`python3 <tools>/video_variants.py IN.mp4 --out outdir [--subs subs.srt] [--mode crop|blur]`
 → YouTube 16:9, Reels/TikTok/Shorts 9:16, Instagram feed 4:5, square 1:1.
 
 ## 6. Self-review (always)

@@ -4,11 +4,11 @@ Where each lives in the company now, and what was merged (licences and attributi
 `NOTICES.md` at the skill root):
 | Project | Merged into | What came over |
 |---|---|---|
-| awesome-design-md | `roles/designer.md`, `assets/DESIGN.template.md`, `scripts/design_tokens.py` | DESIGN.md frontmatter format, section structure, brand catalogue + fetch path |
+| awesome-design-md | `roles/designer.md`, `assets/DESIGN.template.md`, `tools/design_tokens.md` | DESIGN.md frontmatter format, section structure, brand catalogue + fetch path |
 | ffmpeg-skill | `studio/video-editor.md`, `company/engineering-practices.md`, `roles/qa.md`, `roles/devops.md` | edit workflow order, ask/assume rules, gotchas; sibling sweep, probes, destructive-op guards, defect reports, CI cost/parity, artifact gates |
 | blender-skills | `studio/3d-artist.md` | director brief, pipelines, budgets, naming, validation checklist, ship/no-ship QA |
 | last30days-skill | `studio/researcher.md` | modes, entity resolution, citation and evidence rules, self-check |
-| superpowers | `company/worker-protocol.md`, `company/engineering-practices.md`, `roles/product-owner.md`, `assets/templates/workers/*`, `scripts/company.py` | subagent-driven development, ledger, statuses, two-verdict review, fix loop, model selection, TDD, debugging, verification, brainstorming, finishing a branch |
+| superpowers | `company/worker-protocol.md`, `company/engineering-practices.md`, `roles/product-owner.md`, `assets/templates/workers/*`, `tools/company.md` | subagent-driven development, ledger, statuses, two-verdict review, fix loop, model selection, TDD, debugging, verification, brainstorming, finishing a branch |
 | plannotator | `roles/code-reviewer.md`, `roles/product-owner.md` | plan/PR visual page structures, guided review order, goal interview |
 | context-mode | `studio/accountant.md` | ideas only (code mode, index-then-search, resume state); ELv2, no text copied |
 | CLI-Anything | `roles/desktop.md`, `studio/hands.md`, desktop scaffold `cli.py` | agent-native CLI with `--json`, harness rules, rendering gap |
@@ -27,7 +27,7 @@ recording). Works with Claude Code, Codex, Antigravity and other agents.
 | 05 | 📋 Project manager (مدير المشروع) | `obra/superpowers` | 336.9k | Forces ask → plan → test → review before delivering |
 | 06 | 🖍️ Reviewer (المراجع) | `backnotprop/plannotator` | 17.3k | Opens the AI's plan in the browser to annotate line by line; also reviews code before it's accepted |
 | 07 | 🧮 Accountant (المحاسب) | `mksglu/context-mode` | 37.9k | Keeps big tool outputs (files, pages, logs) out of the context and returns only the summary (~994.8 KB → 3.7 KB, −99.6%); data stays local; ~0.7M npm downloads |
-| 08 | 🖐️ Hands (الإيدين) | `HKUDS/CLI-Anything` | 73.0k | Turns desktop apps (GIMP, Blender, LibreOffice, Shotcut, FreeCAD, Draw.io…) into CLIs the agent can drive; CLI Hub of ready tools (`pip install cli-anything-<app>`) |
+| 08 | 🖐️ Hands (الإيدين) | `HKUDS/CLI-Anything` | 73.0k | Turns desktop apps (GIMP, Blender, LibreOffice, Shotcut, FreeCAD, Draw.io…) into CLIs the agent can drive; CLI Hub of ready per-app tools (install steps in the repo's README) |
 | 09 | 🧑‍✈️ Supervisor (المشرف) | `stablyai/orca` | 177.7k | Mention `@orca` in Slack / GitHub / Linear: a lead AI splits the job across parallel agents that keep working while your laptop sleeps, then returns a tested fix in the same thread |
 | 10 | 📱 Remote (الريموت) | `pingdotgg/t3code` | 98.1k | T3 Code: Claude Code + Codex + others in one screen, in the browser and on mobile; switch model mid-task; free T3 Connect account links your phone to up to 3 machines |
 

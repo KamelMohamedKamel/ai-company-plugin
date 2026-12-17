@@ -35,9 +35,9 @@ Imagery, Do's and Don'ts, Responsive Behavior, Iteration Guide). Start from
   (house-standards § Design). Commit to one clear direction rather than a safe average.
 - Save it as `DESIGN.md` at the project root. **Code never hard-codes a design value.** Run:
   ```
-  python <skill>/scripts/design_tokens.py DESIGN.md --lint      # required roles + WCAG contrast, light and dark
-  python <skill>/scripts/design_tokens.py DESIGN.md --css css/tokens.css          # web
-  python <skill>/scripts/design_tokens.py DESIGN.md --py src/<pkg>/ui/tokens.py   # Qt
+  python <tools>/design_tokens.py DESIGN.md --lint      # required roles + WCAG contrast, light and dark
+  python <tools>/design_tokens.py DESIGN.md --css css/tokens.css          # web
+  python <tools>/design_tokens.py DESIGN.md --py src/<pkg>/ui/tokens.py   # Qt
   ```
   The quality gate fails when the lint fails or a generated file is stale. If something
   is missing, add it to DESIGN.md first, regenerate, then use it.
