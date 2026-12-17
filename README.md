@@ -1,6 +1,6 @@
 # Kamel AI Company: multi-agent dev team plugin for Claude Code
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+**License:** [MIT](LICENSE)
 
 Build, test, review and ship **websites, landing pages, web apps (FastAPI) and Python desktop GUI apps (PySide6/Qt, Tkinter, installers)** with a team of specialised Claude Code subagents.
 

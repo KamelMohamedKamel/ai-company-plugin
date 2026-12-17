@@ -207,7 +207,7 @@ src/__PKG__/
   core/       domain logic, pure Python, no Qt imports
   services/   storage and OS paths behind small interfaces
   ui/         main window, theme (from DESIGN.md tokens), background workers
-  resources/  icons and other bundled files
+  resources/  app icon (SVG markup in __init__.py) and other bundled data
 tests/        unit tests (core, services) and pytest-qt UI tests
 packaging/    PyInstaller build script
 ```
@@ -237,16 +237,16 @@ from __future__ import annotations
 
 import logging
 import sys
-from importlib.resources import files
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from types import TracebackType
 
 from PySide6.QtCore import QSettings
-from PySide6.QtGui import QIcon
+from PySide6.QtGui import QIcon, QPixmap
 from PySide6.QtWidgets import QApplication, QMessageBox
 
 from __PKG__ import APP_ID, APP_NAME, __version__
+from __PKG__.resources import APP_ICON_SVG
 from __PKG__.services.paths import data_dir, log_dir
 from __PKG__.services.storage import JsonTaskStore
 from __PKG__.ui.main_window import MainWindow
@@ -278,13 +278,20 @@ def install_excepthook() -> None:
     sys.excepthook = handle
 
 
+def app_icon() -> QIcon:
+    """Render the bundled SVG icon (needs a QApplication)."""
+    pixmap = QPixmap()
+    pixmap.loadFromData(APP_ICON_SVG.encode(), "SVG")
+    return QIcon(pixmap)
+
+
 def build_window(
     app: QApplication, data_path: Path, settings: QSettings | None = None
 ) -> MainWindow:
     app.setApplicationName(APP_NAME)
     app.setOrganizationName(APP_ID)
     app.setApplicationVersion(__version__)
-    app.setWindowIcon(QIcon(str(files("__PKG__") / "resources" / "icon.svg")))
+    app.setWindowIcon(app_icon())
     apply_theme(app)
     return MainWindow(JsonTaskStore(data_path), settings)
 
@@ -491,9 +498,17 @@ class TaskList:
         raise KeyError(task_id)
 ~~~~
 
-### `src/__PKG__/resources/icon.svg`
-~~~~xml
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1E3A2F"/><path d="M18 33l9 9 19-20" fill="none" stroke="#F7F5F0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+### `src/__PKG__/resources/__init__.py`
+~~~~python
+"""Bundled resources. The app icon is SVG markup, rendered by Qt at start-up."""
+
+APP_ICON_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">'
+    '<rect width="64" height="64" rx="14" fill="#1E3A2F"/>'
+    '<path d="M18 33l9 9 19-20" fill="none" stroke="#F7F5F0" stroke-width="6"'
+    ' stroke-linecap="round" stroke-linejoin="round"/>'
+    '</svg>'
+)
 ~~~~
 
 ### `src/__PKG__/services/__init__.py`

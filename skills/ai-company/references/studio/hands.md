@@ -15,7 +15,7 @@ CLI is faster, cheaper and more reliable than screenshots + clicks. Order of pre
    | Blender | `blender --background --python script.py` |
    | LibreOffice | `soffice --headless --convert-to pdf|docx|xlsx file`; Python-UNO macros |
    | GIMP | `gimp -i -b '(script-fu …)' -b '(gimp-quit 0)'` or Python-Fu batch |
-   | Inkscape | `inkscape in.svg --export-type=png --export-width=…` |
+   | Inkscape | `inkscape <drawing> --export-type=png --export-width=…` |
    | FreeCAD | `freecadcmd script.py` |
    | Draw.io | `drawio -x -f png diagram.drawio` (desktop CLI) |
    | Shotcut/MLT | `melt project.mlt -consumer avformat:out.mp4` |

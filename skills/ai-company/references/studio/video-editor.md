@@ -54,7 +54,7 @@ the designer decides.
 → YouTube 16:9, Reels/TikTok/Shorts 9:16, Instagram feed 4:5, square 1:1.
 
 ## 6. Self-review (always)
-Pull 3 stills per output (`ffmpeg -ss T -i OUT -frames:v 1 s.jpg`), look at them, check
+Pull 3 stills per output (`ffmpeg -ss T -i OUT -frames:v 1 <still path>`), look at them, check
 subtitles are readable and the subject isn't cropped; verify duration/audio with ffprobe.
 Fix and re-encode once.
 

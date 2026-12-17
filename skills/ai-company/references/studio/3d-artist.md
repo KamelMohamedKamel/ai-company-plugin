@@ -8,7 +8,7 @@ Blender, builds it and sets up the lighting by itself.
 2. **Blender MCP connected**: drive Blender through its tools; screenshot the viewport
    after each stage.
 3. **Blender in the shell** (`which blender`, or via CLI-Anything — see `hands.md`):
-   write a `bpy` script, run `blender --background --python scene.py -- --out render.png`.
+   write a `bpy` script, run `blender --background --python scene.py -- --out <output path>`.
 4. **Neither**: write the script; user runs it in Blender → Scripting → Run Script.
    Optionally show a three.js preview artifact.
 
@@ -35,7 +35,7 @@ refinement pass. Pipelines:
 ```python
 import bpy, math, sys
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-out = argv[argv.index("--out") + 1] if "--out" in argv else "/tmp/render.png"
+out = argv[argv.index("--out") + 1] if "--out" in argv else "/tmp/render"  # Blender adds the extension
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 try: sc.render.engine = "BLENDER_EEVEE_NEXT"

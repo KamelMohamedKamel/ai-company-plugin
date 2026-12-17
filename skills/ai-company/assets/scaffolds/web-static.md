@@ -39,7 +39,7 @@ jobs:
   <title>Page not found · __TITLE__</title>
   <meta name="description" content="This page does not exist.">
   <meta name="robots" content="noindex">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%231E3A2F"/><text x="32" y="44" font-family="Georgia,serif" font-size="34" text-anchor="middle" fill="%23F7F5F0">A</text></svg>'>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
 </head>
@@ -51,11 +51,6 @@ jobs:
   </main>
 </body>
 </html>
-~~~~
-
-### `assets/favicon.svg`
-~~~~xml
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1E3A2F"/><text x="32" y="44" font-family="Georgia,serif" font-size="34" text-anchor="middle" fill="#F7F5F0">A</text></svg>
 ~~~~
 
 ### `css/base.css`
@@ -168,7 +163,7 @@ h3 { font-size: 1.125rem; margin: 0 0 var(--space-2); }
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://example.com/">
   <meta name="theme-color" content="#F7F5F0">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%231E3A2F"/><text x="32" y="44" font-family="Georgia,serif" font-size="34" text-anchor="middle" fill="%23F7F5F0">A</text></svg>'>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <script type="module" src="js/main.js"></script>

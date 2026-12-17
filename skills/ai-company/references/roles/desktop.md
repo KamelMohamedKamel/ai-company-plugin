@@ -72,7 +72,7 @@ QT_QPA_PLATFORM=offscreen python -m pytest          # headless UI tests
 python <tools>/quality_gate.py .
 ```
 Screenshot evidence without a display: in a test or a small script, show the window, then
-`window.grab().save("shot.png")`, and look at the image. The offscreen platform renders
+save `window.grab()` as a PNG in a temp folder, and look at the image. The offscreen platform renders
 text as boxes unless it can find fonts, so set `QT_QPA_FONTDIR` (Windows: `C:/Windows/Fonts`,
 Linux: `/usr/share/fonts`) for screenshots. Launch the real app once
 (`python -m <pkg>`) when a display is available.
