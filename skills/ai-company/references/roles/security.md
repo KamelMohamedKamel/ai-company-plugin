@@ -30,8 +30,8 @@ mitigation each. Keep it proportional: a static brochure site gets five lines.
   extracting archives (`zipfile` member checks).
 - Credentials in the OS keyring (`keyring` package), never in plain config files.
 - Network: HTTPS with certificate verification on (never `verify=False`); timeouts.
-- Updates: only from an HTTPS source with signature/hash verification; signed installers
-  (see devops.md).
+- Updates: the app never fetches and runs code by itself. New versions ship as signed
+  installers that the user chooses to install (see devops.md).
 - Least privilege: never require admin unless the brief demands it; per-user install by
   default.
 
