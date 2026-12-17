@@ -21,7 +21,7 @@ worktrees; MIT). See `NOTICES.md`. Read this before the first worker of a job.
 
 ## 1. The company workspace and ledger
 
-Run `python <tools>/company.py init <project>` once per job. It creates
+Run `python <skill>/scripts/company.py init <project>` once per job. It creates
 `<project>/.company/` (git-ignored) holding:
 - `ledger.md`: the recovery map. Conversation memory does not survive context compaction;
   the ledger and `git log` do. Lead controllers without a ledger have re-dispatched whole

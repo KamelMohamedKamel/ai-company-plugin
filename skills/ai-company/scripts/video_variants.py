@@ -1,9 +1,4 @@
-# Tool: video_variants.py
-
-Exports per-platform video variants with ffmpeg for the studio's video editor. Shipped as Markdown; extract it with the snippet in `SKILL.md` § Tools, then run the extracted `video_variants.py`.
-
-### `video_variants.py`
-~~~~python
+#!/usr/bin/env python3
 """Export platform-ready versions of one video with ffmpeg.
 
 Usage:
@@ -78,4 +73,3 @@ if __name__ == "__main__":
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     main()
-~~~~

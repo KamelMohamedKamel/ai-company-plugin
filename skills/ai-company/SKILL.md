@@ -55,56 +55,32 @@ works (TDD, debugging, verification, probes): `references/company/engineering-pr
    splits the build into reviewable tasks under copied Global Constraints. Each task goes
    to an implementer worker (seat brief in `assets/templates/workers/`), which returns a
    REPORT (`HANDOFF.md`) with one of four statuses, then to a separate task reviewer
-   (spec + quality verdicts), then through a fix loop capped at 5 rounds. `company.py`
+   (spec + quality verdicts), then through a fix loop capped at 5 rounds. `scripts/company.py`
    keeps the ledger and builds review packages. Parallelise (about 4 workers, worktrees) only
    after the interfaces are fixed (API schema, DESIGN.md tokens, module boundaries).
-4. **Integrate and verify yourself.** Re-run `quality_gate.py` and open, drive or
+4. **Integrate and verify yourself.** Re-run `scripts/quality_gate.py` and open, drive or
    screenshot the deliverable. A worker's "done" is a claim. The gate output and your own
    look at the running software are the evidence.
 5. **Hand over once**: what was built, how it was verified (with evidence), how to run it,
    known limits, the next step.
 
-## Tools (`tools/`)
+## Scripts
 
-The tools ship as Markdown, one fenced Python block per file, so the plugin carries no
-executable files. Before the first tool use in a session, extract them: write this block
-to a temporary file and run it with Python, passing this skill's folder as the argument.
-It writes the tools to `~/.cache/kamel-ai-company/tools` and prints that folder, called
-`<tools>` in every playbook. Re-extract after the plugin updates.
-
-```python
-import re, sys
-from pathlib import Path
-
-skill = Path(sys.argv[1]).resolve()
-dest = Path.home() / ".cache" / "kamel-ai-company" / "tools"
-dest.mkdir(parents=True, exist_ok=True)
-block = re.compile(r"^### `([^`]+)`\n~~~~[^\n]*\n(.*?)^~~~~$", re.M | re.S)
-for md in sorted((skill / "tools").glob("*.md")):
-    for name, body in block.findall(md.read_text(encoding="utf-8")):
-        text = body.replace("__SKILL_DIR__", skill.as_posix())
-        (dest / name).write_text(text, encoding="utf-8", newline="\n")
-print(dest)
-```
-
-- `<tools>/scaffold.py {desktop|web-static|web-fastapi} NAME --out DIR`: creates a
-  production-shaped skeleton from `assets/scaffolds/<kind>.md`, with tests, lint/type config,
-  CI, packaging, and the project memory files (`Agents.md`, `Status.md`, `Decisions.md`).
-  Use it for greenfield builds instead of hand-writing boilerplate; the architect adapts it
-  after G2. It prints every `TODO(scaffold)` line: the install steps in CI, the Dockerfile
-  and the README. Fill each in for the project's package manager, and tell the client what
-  you wrote, before the first CI run.
-- `<tools>/quality_gate.py [PROJECT_DIR]`: detects the stack and runs ruff, format check,
+- `scripts/scaffold.py {desktop|web-static|web-fastapi} NAME --out DIR`: creates a
+  production-shaped skeleton with tests, lint/type config, CI, packaging, and the project
+  memory files (`Agents.md`, `Status.md`, `Decisions.md`). Use it for greenfield builds
+  instead of hand-writing boilerplate; the architect adapts it after G2.
+- `scripts/quality_gate.py [PROJECT_DIR]`: detects the stack and runs ruff, format check,
   mypy, pytest+coverage, bandit, pip-audit and npm scripts when present. Full logs go to
   `.quality/`; you get back a compact table. Checks shown as SKIP were not run, so they
   are not passes.
-- `<tools>/company.py {init|log|status|review-package} PROJECT …`: the `.company/` workspace
+- `scripts/company.py {init|log|status|review-package} PROJECT …`: the `.company/` workspace
   (git-ignored): the ledger a resumed session reads first, worker briefs/reports, and
   `review-package BASE HEAD --name X` diffs for reviewers.
-- `<tools>/design_tokens.py DESIGN.md {--lint|--css F|--py F|--check F}`: lints DESIGN.md
+- `scripts/design_tokens.py DESIGN.md {--lint|--css F|--py F|--check F}`: lints DESIGN.md
   (required roles, WCAG contrast) and generates `tokens.css` / Qt `tokens.py`. scaffold.py
   and quality_gate.py call it.
-- `<tools>/video_variants.py`: per-platform video exports for the studio's video editor.
+- `scripts/video_variants.py`: per-platform video exports for the studio's video editor.
 
 ## Templates (`assets/templates/`)
 `BRIEF.md` (G1) · `ADR.md` and `PLAN.md` (G2) · `workers/{implementer,task-reviewer,re-reviewer,qa}.md`

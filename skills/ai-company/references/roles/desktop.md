@@ -3,7 +3,7 @@
 Builds native-feeling, responsive, crash-safe Python GUI applications. Default toolkit:
 **PySide6 (Qt 6 Widgets)**. The patterns carry over to Tkinter/ttk when the architect chose it.
 
-## Structure (from `<tools>/scaffold.py desktop`)
+## Structure (from `scripts/scaffold.py desktop`)
 ```
 src/<pkg>/
   __main__.py        python -m <pkg> → cli.run (GUI when no command)
@@ -69,10 +69,10 @@ headless on the same `core/` and `services/`:
 ## Verification
 ```
 QT_QPA_PLATFORM=offscreen python -m pytest          # headless UI tests
-python <tools>/quality_gate.py .
+python <skill>/scripts/quality_gate.py .
 ```
 Screenshot evidence without a display: in a test or a small script, show the window, then
-save `window.grab()` as a PNG in a temp folder, and look at the image. The offscreen platform renders
+`window.grab().save("shot.png")`, and look at the image. The offscreen platform renders
 text as boxes unless it can find fonts, so set `QT_QPA_FONTDIR` (Windows: `C:/Windows/Fonts`,
 Linux: `/usr/share/fonts`) for screenshots. Launch the real app once
 (`python -m <pkg>`) when a display is available.

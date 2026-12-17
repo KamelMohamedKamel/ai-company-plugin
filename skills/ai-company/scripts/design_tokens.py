@@ -1,9 +1,4 @@
-# Tool: design_tokens.py
-
-Lints `DESIGN.md` and generates `tokens.css` / Qt `tokens.py`. Shipped as Markdown; extract it with the snippet in `SKILL.md` § Tools, then run the extracted `design_tokens.py`.
-
-### `design_tokens.py`
-~~~~python
+#!/usr/bin/env python3
 """Turn DESIGN.md token frontmatter into code, and lint it. Stdlib only.
 
 Usage:
@@ -265,4 +260,3 @@ if __name__ == "__main__":
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())
-~~~~

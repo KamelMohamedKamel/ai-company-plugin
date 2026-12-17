@@ -1,9 +1,4 @@
-# Tool: scaffold.py
-
-Creates a new project from a scaffold bundle in `assets/scaffolds/`. Shipped as Markdown; extract it with the snippet in `SKILL.md` § Tools, then run the extracted `scaffold.py`.
-
-### `scaffold.py`
-~~~~python
+#!/usr/bin/env python3
 """Create a production-shaped project skeleton from the company's templates.
 
 Usage:
@@ -13,11 +8,7 @@ Usage:
 
 Every project gets: tests, ruff/mypy config, GitHub Actions CI, README, CHANGELOG,
 DESIGN.md (from the template), and the project memory files Agents.md, Status.md and
-Decisions.md. Prints the next commands to run, then every TODO(scaffold) line the
-caller must fill in (install steps, written for the project's package manager).
-
-Templates are read from the skill's assets/scaffolds/<kind>.md bundles: one
-"### `path`" heading and one ~~~~ fenced block per file.
+Decisions.md. Prints the next commands to run.
 """
 from __future__ import annotations
 
@@ -25,6 +16,7 @@ import argparse
 import datetime as dt
 import importlib
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -38,20 +30,21 @@ TOKEN_OUTPUTS = {
     "web-fastapi": {"css": "src/__PKG__/static/css/tokens.css"},
 }
 
-SKILL_DIR = Path(r"__SKILL_DIR__")  # filled in by the extractor in SKILL.md
+SKILL_DIR = Path(__file__).resolve().parent.parent
 SCAFFOLDS = SKILL_DIR / "assets" / "scaffolds"
 DESIGN_TEMPLATE = SKILL_DIR / "assets" / "DESIGN.template.md"
-FILE_BLOCK = re.compile(r"^### `([^`]+)`\n~~~~[^\n]*\n(.*?)^~~~~$", re.M | re.S)
-TODO_MARK = "TODO(scaffold)"
-PIP_DOCS = "https://pip.pypa.io/en/stable/cli/pip_install/"
+TEXT_SUFFIXES = {".py", ".md", ".toml", ".txt", ".yml", ".yaml", ".html", ".css", ".js",
+                 ".json", ".svg", ".xml", ".cfg", ".ini", ""}
+
+SKIP_DIRS = {"__pycache__", ".ruff_cache", ".mypy_cache", ".pytest_cache", ".quality", ".venv",
+             "node_modules", "build", "dist"}
 
 KINDS = {
     "desktop": {
         "stack": "Python + PySide6 (Qt 6 Widgets), pytest-qt, PyInstaller",
         "commands": (
             "```bash\npython -m venv .venv && source .venv/bin/activate  "
-            "# Windows: .venv\\Scripts\\activate\n"
-            f"# {TODO_MARK}: install the project in editable mode with its dev extras ({PIP_DOCS})\n"
+            "# Windows: .venv\\Scripts\\activate\npip install -e \".[dev]\"\n"
             "python -m __PKG__              # run\npytest                          # test (headless)\n"
             "ruff check . && mypy            # lint + types\npython packaging/build.py       # build dist/\n```"
         ),
@@ -60,8 +53,7 @@ KINDS = {
         "stack": "static HTML + token CSS + vanilla JS modules, pytest + Playwright",
         "commands": (
             "```bash\npython -m http.server 8000      # preview at http://localhost:8000\n"
-            f"# {TODO_MARK}: install requirements-dev.txt ({PIP_DOCS}) and Playwright's Chromium "
-            "(https://playwright.dev/python/docs/browsers)\n"
+            "pip install -r requirements-dev.txt && python -m playwright install chromium\n"
             "pytest                          # structure, links, browser checks\n```"
         ),
     },
@@ -69,8 +61,7 @@ KINDS = {
         "stack": "FastAPI + Jinja2 + SQLite, progressive-enhancement JS, pytest",
         "commands": (
             "```bash\npython -m venv .venv && source .venv/bin/activate  "
-            "# Windows: .venv\\Scripts\\activate\n"
-            f"# {TODO_MARK}: install the project in editable mode with its dev extras ({PIP_DOCS})\n"
+            "# Windows: .venv\\Scripts\\activate\npip install -e \".[dev]\"\n"
             "python -m __PKG__              # http://127.0.0.1:8000\n"
             "pytest && ruff check . && mypy  # test, lint, types\n```"
         ),
@@ -100,32 +91,24 @@ def render(text: str, values: dict[str, str]) -> str:
     return text
 
 
-def read_bundle(kind: str) -> dict[str, str]:
-    bundle = SCAFFOLDS / f"{kind}.md"
-    files = dict(FILE_BLOCK.findall(bundle.read_text(encoding="utf-8")))
-    if not files:
-        sys.exit(f"no files found in {bundle}")
-    return files
-
-
-def write_bundle(kind: str, dest: Path, values: dict[str, str]) -> list[Path]:
+def copy_tree(src: Path, dest: Path, values: dict[str, str]) -> list[Path]:
     written = []
-    for rel_text, body in read_bundle(kind).items():
-        rel = Path(render(rel_text, values))
+    for path in sorted(src.rglob("*")):
+        if path.is_dir() or SKIP_DIRS.intersection(path.relative_to(src).parts):
+            continue
+        rel = Path(render(str(path.relative_to(src)), values))
         target = dest / rel
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(render(body, values), encoding="utf-8", newline="\n")
+        try:
+            text = path.read_text(encoding="utf-8") if path.suffix in TEXT_SUFFIXES else None
+        except UnicodeDecodeError:
+            text = None
+        if text is None:
+            shutil.copy2(path, target)
+        else:
+            target.write_text(render(text, values), encoding="utf-8", newline="\n")
         written.append(rel)
     return written
-
-
-def todo_lines(dest: Path, written: list[Path]) -> list[str]:
-    found = []
-    for rel in written:
-        for number, line in enumerate((dest / rel).read_text(encoding="utf-8").splitlines(), 1):
-            if TODO_MARK in line:
-                found.append(f"  {rel.as_posix()}:{number}: {line.strip()}")
-    return found
 
 
 def main() -> int:
@@ -152,13 +135,12 @@ def main() -> int:
         sys.exit(f"refusing to overwrite non-empty directory: {dest}")
     dest.mkdir(parents=True, exist_ok=True)
 
-    written = write_bundle("common", dest, values)
-    written += write_bundle(args.kind, dest, values)
+    written = copy_tree(SCAFFOLDS / "common", dest, values)
+    written += copy_tree(SCAFFOLDS / args.kind, dest, values)
     if args.kind == "web-fastapi":
-        css_rel = Path("src") / values["__PKG__"] / "static" / "css" / "base.css"
-        (dest / css_rel).parent.mkdir(parents=True, exist_ok=True)
-        (dest / css_rel).write_text(read_bundle("web-static")["css/base.css"], encoding="utf-8", newline="\n")
-        written.append(css_rel)
+        css_dest = dest / "src" / values["__PKG__"] / "static" / "css"
+        shutil.copy2(SCAFFOLDS / "web-static" / "css" / "base.css", css_dest / "base.css")
+        written.append(css_dest.relative_to(dest) / "base.css")
     design = DESIGN_TEMPLATE.read_text(encoding="utf-8").replace("<Project name>", values["__TITLE__"])
     (dest / "DESIGN.md").write_text(design, encoding="utf-8", newline="\n")
     written.append(Path("DESIGN.md"))
@@ -174,12 +156,8 @@ def main() -> int:
     print(f"  package: {values['__PKG__']} | files: {len(written)}")
     print("\nNext:")
     print(render(kind["commands"], values).replace("```bash\n", "").replace("```", "").rstrip())
-    todos = todo_lines(dest, written)
-    if todos:
-        print(f"\n{TODO_MARK} lines to fill in (install steps for this project's package manager):")
-        print("\n".join(todos))
-    print("\nThen: the designer edits DESIGN.md tokens; regenerate with design_tokens.py; "
-          "verify with quality_gate.py.")
+    print("\nThen: the designer edits DESIGN.md tokens; regenerate with scripts/design_tokens.py; "
+          "verify with scripts/quality_gate.py.")
     return 0
 
 
@@ -189,4 +167,3 @@ if __name__ == "__main__":
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())
-~~~~

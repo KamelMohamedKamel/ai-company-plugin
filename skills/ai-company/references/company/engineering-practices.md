@@ -87,7 +87,7 @@ wheel. Before writing code against it, run a throwaway **probe** that asks the r
 the exact question, in seconds:
 ```bash
 python -c "import somelib, inspect; print(somelib.__version__, inspect.signature(somelib.f))"
-python -c "import urllib.request as r; print(r.urlopen('https://api.example.com/v1/things/1').status)"
+curl -s -o /dev/null -w '%{http_code}\n' https://api.example.com/v1/things/1
 python -m build && python -m zipfile -l dist/*.whl
 ```
 Probe the exact call you are about to write (same endpoint form, version, spelling), not

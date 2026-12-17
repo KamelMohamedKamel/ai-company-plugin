@@ -1,9 +1,4 @@
-# Tool: quality_gate.py
-
-Detects the stack and runs lint, format, types, tests, security scans and design-token checks. Shipped as Markdown; extract it with the snippet in `SKILL.md` § Tools, then run the extracted `quality_gate.py`.
-
-### `quality_gate.py`
-~~~~python
+#!/usr/bin/env python3
 """Run every quality check a project supports and print a compact verdict table.
 
 Usage:
@@ -92,8 +87,8 @@ def python_checks(root: Path, logdir: Path, fast: bool, cov_min: int) -> list[Re
         results.append(run("ruff lint", base + ["check", "."], root, logdir))
         results.append(run("ruff format", base + ["format", "--check", "."], root, logdir))
     else:
-        results.append(Result("ruff lint", "SKIP", note="not installed: ruff"))
-        results.append(Result("ruff format", "SKIP", note="not installed: ruff"))
+        results.append(Result("ruff lint", "SKIP", note="pip install ruff"))
+        results.append(Result("ruff format", "SKIP", note="pip install ruff"))
 
     raw = (root / "pyproject.toml").read_text(encoding="utf-8") if (root / "pyproject.toml").exists() else ""
     mypy_configured = ("mypy" in tool or "[tool.mypy]" in raw
@@ -103,7 +98,7 @@ def python_checks(root: Path, logdir: Path, fast: bool, cov_min: int) -> list[Re
     elif has_module("mypy"):
         results.append(run("mypy", [py, "-m", "mypy"], root, logdir))
     else:
-        results.append(Result("mypy", "SKIP", note="not installed: mypy"))
+        results.append(Result("mypy", "SKIP", note="pip install mypy"))
 
     tests_exist = any((root / d).exists() for d in ("tests", "test")) or any(root.glob("test_*.py"))
     if not tests_exist:
@@ -116,7 +111,7 @@ def python_checks(root: Path, logdir: Path, fast: bool, cov_min: int) -> list[Re
                     f"--cov-fail-under={cov_min}"]
         results.append(run("pytest", cmd, root, logdir, env={"QT_QPA_PLATFORM": "offscreen"}))
     else:
-        results.append(Result("pytest", "SKIP", note="not installed: pytest"))
+        results.append(Result("pytest", "SKIP", note="pip install pytest"))
 
     if fast:
         return results
@@ -128,7 +123,7 @@ def python_checks(root: Path, logdir: Path, fast: bool, cov_min: int) -> list[Re
         results.append(run("bandit", [py, "-m", "bandit", "-q", "-ll", "-r", target, "-x", excluded],
                            root, logdir, required=False))
     else:
-        results.append(Result("bandit", "SKIP", note="not installed: bandit", required=False))
+        results.append(Result("bandit", "SKIP", note="pip install bandit", required=False))
 
     if has_module("pip_audit"):
         reqs = sorted(root.glob("requirements*.txt"))
@@ -143,7 +138,7 @@ def python_checks(root: Path, logdir: Path, fast: bool, cov_min: int) -> list[Re
         else:
             results.append(Result("pip-audit", "SKIP", note="no declared dependencies", required=False))
     else:
-        results.append(Result("pip-audit", "SKIP", note="not installed: pip-audit", required=False))
+        results.append(Result("pip-audit", "SKIP", note="pip install pip-audit", required=False))
     return results
 
 
@@ -152,7 +147,7 @@ def node_checks(root: Path, logdir: Path, fast: bool) -> list[Result]:
     if not npm:
         return [Result("npm", "SKIP", note="Node/npm not installed")]
     if not (root / "node_modules").exists():
-        return [Result("npm", "SKIP", note="Node dependencies not installed yet")]
+        return [Result("npm", "SKIP", note="run `npm ci` / `npm install` first")]
     scripts = json.loads((root / "package.json").read_text(encoding="utf-8")).get("scripts", {})
     wanted = ["lint", "typecheck", "test", "build"] if not fast else ["lint", "typecheck", "test"]
     results = []
@@ -277,4 +272,3 @@ if __name__ == "__main__":
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())
-~~~~

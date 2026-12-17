@@ -1,9 +1,4 @@
-# Tool: company.py
-
-Manages the `.company/` workspace: ledger, worker briefs and reports, review packages. Shipped as Markdown; extract it with the snippet in `SKILL.md` § Tools, then run the extracted `company.py`.
-
-### `company.py`
-~~~~python
+#!/usr/bin/env python3
 """Company workspace helper: ledger, briefs/reports folders and review packages.
 
 Usage:
@@ -141,4 +136,3 @@ if __name__ == "__main__":
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())
-~~~~

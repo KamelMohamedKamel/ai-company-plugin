@@ -1,6 +1,6 @@
 # 🧑‍✈️ Supervisor — modelled on stablyai/orca
 
-From the video: you write to a bot in Slack, GitHub or Linear — "`@orca` fix this
+From the video: you write to a bot in Slack, GitHub or Linear — "@orca fix this
 problem!" — and a lead AI splits the task across several AIs working at the same time.
 They keep going even while your laptop sleeps, and you get back a ready, tested fix in
 the same thread. 
@@ -19,7 +19,7 @@ author ≠ verifier, ≤ 4 at once. Long jobs run in the cloud session, so they 
 while the user's laptop sleeps. Recurring checks become scheduled tasks.
 
 ## Definition of done
-- [ ] Code: `<tools>/quality_gate.py` green (no required check skipped), app runs, no
+- [ ] Code: `scripts/quality_gate.py` green (no required check skipped), app runs, no
       console/log errors, reviewer approved.
 - [ ] Websites: viewed at 375 / 768 / 1440; budgets met.
 - [ ] Desktop apps: launched (or offscreen-tested with a `grab()` screenshot); packaged

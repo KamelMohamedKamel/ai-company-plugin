@@ -15,7 +15,7 @@ supervision).
 ```
 .claude-plugin/plugin.json        plugin manifest
 .claude-plugin/marketplace.json   local marketplace, so the folder can be installed directly
-skills/ai-company/                the skill: SKILL.md, references/, assets/, tools/, licenses/
+skills/ai-company/                the skill: SKILL.md, references/, assets/, scripts/, licenses/
 ```
 
 ## Install
@@ -40,9 +40,7 @@ requests (build a website, desktop app, "use the team", …).
 
 ## Requirements
 
-The helper tools in `skills/ai-company/tools/` ship as Markdown (one fenced Python block each), so the
-plugin contains no executable files. Claude extracts them to `~/.cache/kamel-ai-company/tools`
-before first use (see `SKILL.md` § Tools). They need Python 3.10+. `quality_gate.py`
+The helper scripts in `skills/ai-company/scripts/` need Python 3.10+. `quality_gate.py`
 uses ruff/pytest when present; the video and 3D studio roles expect ffmpeg / Blender on PATH.
 
 ## Licence

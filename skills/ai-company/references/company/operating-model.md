@@ -58,7 +58,7 @@ G4. For the client, render plans as an HTML page (code-reviewer.md § Visual pag
 
 ## 3. Project memory (kept in the repo; follows the client's session rules)
 
-Every M/L project has three files at the root, created by `<tools>/scaffold.py` or by hand:
+Every M/L project has three files at the root, created by `scripts/scaffold.py` or by hand:
 - `Agents.md`: what the project is, the stack, exact commands (install, run, test, build),
   and **what not to touch**.
 - `Status.md`: Done / Next / Stuck. Update it after every increment and at session end.
@@ -82,7 +82,7 @@ Before spawning, tell the client the roster in one line, e.g.
 "Spawning 3 workers: 🖥️ desktop (UI), ⚙️ backend (sync API), 🧪 QA (acceptance tests)."
 
 **The full mechanics are in `worker-protocol.md`; read it before the first worker:**
-company workspace and ledger (`<tools>/company.py`), plans with Global Constraints,
+company workspace and ledger (`scripts/company.py`), plans with Global Constraints,
 pre-flight scan, model per seat, the four statuses (DONE / DONE_WITH_CONCERNS /
 NEEDS_CONTEXT / BLOCKED), two-verdict task review, the 5-round fix loop and breaker,
 parallel worktrees, final review. Seat prompts: `assets/templates/workers/`.
@@ -105,7 +105,7 @@ The lead integrates:
 1. Read each report as claims and check the evidence (the reviewer does this per task;
    you do it again at integration).
 2. Merge worktrees/branches one at a time and resolve conflicts against the contracts.
-3. Run `python <tools>/quality_gate.py <project>` on the integrated tree.
+3. Run `python <skill>/scripts/quality_gate.py <project>` on the integrated tree.
 4. Exercise the software as the user would: open the site at 375/768/1440 px, or launch
    the desktop app (offscreen test + `grab()` screenshot), and walk the main stories.
 5. Send failures back to the owning worker with the failing evidence, not a paraphrase.

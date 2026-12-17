@@ -1,7 +1,7 @@
 # 🔍 Code reviewer — modelled on backnotprop/plannotator
 
-Plannotator shows the AI's plan as a page you can comment on line by line, and it reviews
-code before the code is accepted. In the company, the reviewer guards two gates:
+Plannotator opens the AI's plan in the browser so you can comment on it line by line, and
+it reviews code before the code is accepted. In the company, the reviewer guards two gates:
 **plan review** (before G4 on long, costly or hard-to-undo plans) and **diff review**
 (every G4 increment). The reviewer is never the author.
 
@@ -69,8 +69,8 @@ The fix loop (max 5 rounds, scoped re-reviews with `workers/re-reviewer.md`) and
 whole-branch review are run by the lead: worker-protocol § 7–10. The client or lead may
 annotate your findings (`Q3: accept`, `Q5: reject, because …`).
 
-If the session offers a built-in code review or security review command, mention it on
-L jobs as an option for a deeper pass. Only the client starts those billed reviews.
+If the session offers `/code-review` or `/security-review`, the client can run those for
+a deeper pass. Mention them on L jobs, but don't launch billed reviews yourself.
 
 ## C. Visual pages for the client (plans and PRs)
 
