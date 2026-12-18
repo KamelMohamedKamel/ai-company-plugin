@@ -40,6 +40,7 @@ Task 3: fix round 2/5 (1 addressed, 1 open: <one-liner>; commits a1b2c3d..e4f5a6
 Task 3: minor (deferred): <one-liner>
 Task 3: parked: <finding> Ruling: <why the code stands>
 Task 3: complete (commits a1b2c3d..e4f5a6b, review clean)
+Tokens M3 (2026-01-31): <written by token_report.py --log>
 ```
 After any interruption or compaction: `python company.py status <project>` prints the
 ledger tail, and you resume from the first task not marked complete. Trust the ledger and
@@ -144,7 +145,10 @@ never enter the loop: ledger them as `minor (deferred)` for the final review to 
 A round = one fix dispatch + one **scoped** re-review (`workers/re-reviewer.md`, package
 from the previous reviewed head to the new head). The re-reviewer marks each finding
 ADDRESSED / NOT ADDRESSED and flags new breakage in the fix diff only. Max **5 rounds**:
-- Rounds 1–3: resume the original implementer with the open findings verbatim.
+- Rounds 1–3: resume the original implementer with the open findings verbatim, if
+  `token_report.py` shows its peak context under 100k and it stopped less than an hour ago.
+  Otherwise dispatch a fresh one on the same model with three paths only: the findings, the
+  diff package and the report. Resuming re-reads the worker's whole history on every call.
 - Rounds 4–5: a fresh implementer on a more capable model: "A prior implementer tried
   this N times; you own it now. Read the report file for what was tried."
 - Every round the implementer appends to the same report: what changed, the covering
@@ -167,8 +171,10 @@ discards are forbidden.
 - About 4 at once. Start them in one message; start the next as each returns.
 - While workers run, do lead work (next brief, ledger, review packages). Never poll and
   never guess a result before its notification arrives.
-- A follow-up on a finished worker's own work goes to that worker (SendMessage), not a new
-  one.
+- A follow-up on a finished worker's own work goes to that worker (SendMessage), within the
+  limits of § 8.
+- Parallel workers save time, not tokens. Use them when the client wants speed or the
+  contexts are really separate, and size each task to finish under 100k of context.
 - Integrate one branch at a time, against the contracts, then run the full quality gate.
 
 ## 10. Final review and finish
@@ -194,5 +200,6 @@ discards are forbidden.
 | "I'll fix it myself; dispatching is overhead" | Lead fixes skip review and fill your context. Resume the implementer. |
 | "One more round will converge" | Past the cap the failure is structural. Adjudicate. |
 | "The fix was tiny, skip the re-review" | Unreviewed fixes are how regressions land. |
+| "The context is fine, one more milestone in this session" | Run `token_report.py`. Above the limit, every further call pays for everything before it. |
 | "Ledger bookkeeping is overhead" | It is the only thing that survives compaction. |
 | "The worker spawned its own reviewer, extra assurance" | It's a duplicate seat. Flag it as a defect. |

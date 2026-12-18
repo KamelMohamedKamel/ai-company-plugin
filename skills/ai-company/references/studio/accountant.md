@@ -42,8 +42,18 @@ it rather than from memory.
 - No narration between tool calls; final answer = result first, no recap.
 - Edit with diffs, never rewrite whole files.
 
+- Never print a whole README, plan or source file to find one section. Search for the
+  heading, then read that range.
+- Combine an edit, its checks and the summary of their output in one command. Each separate
+  call re-reads the whole context.
+
+These habits get forgotten when nothing checks them. The check is `token_report.py` at every
+gate (`references/company/operating-model.md` § 8).
+
 ## If context-mode itself is installed
 Route large reads through its tools as its README describes.
 
 ## Reporting
-"Where did my usage go?" → use the explain-usage skill if available.
+"Where did my usage go?" → run `scripts/token_report.py --project DIR` and explain the table:
+who used most, average context × calls, the largest tool outputs, and what to change. Do not
+guess from memory. Its weighted total is an estimate of relative cost, not a price.

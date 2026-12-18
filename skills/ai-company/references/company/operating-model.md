@@ -12,6 +12,7 @@ tested result). This file is the delivery lead's playbook.
 5. Handoffs and integration
 6. Escalation and change control
 7. Client communication
+8. Token budget and sessions
 
 ---
 
@@ -42,6 +43,8 @@ always wait for a yes.
 | **G5 Hardening** | 🛡️ Security + 🧪 QA | security notes, a11y/perf results, bug list | no open high-severity issues; a11y and performance budgets met; error paths exercised |
 | **G6 Release** | 🚀 DevOps + 📝 Writer | build/installer or deployment, README, CHANGELOG, `RELEASE-CHECKLIST.md` | clean-machine or clean-env install works; version tagged; **client approved any deploy/publish** |
 | **G7 Handover** | 🧭 Lead | final report | evidence attached; `Status.md` updated; next steps listed |
+
+**Every gate also needs a token line** in the ledger (§ 8), with each warning handled.
 
 **Increments (G4).** Slice by user-visible feature, not by layer: "visitor can submit the
 contact form and gets an email" rather than "write the models". Each slice runs the
@@ -127,4 +130,36 @@ re-prioritises.
 - Kick-off: size, roster, gates where you'll pause. Three lines at most.
 - Gate reviews: the artifact (HTML page/artifact link) and the decisions needed.
 - Progress: one line per increment ("G4.2 ✅ contact form + email: 14 tests, gate green").
-- Handover: result first, evidence (gate table, screenshots), how to run, limits, next step.
+- Handover: result first, evidence (gate table, screenshots), how to run, limits, next step,
+  and tokens used against the budget in one line.
+
+## 8. Token budget and sessions
+
+Every model call re-reads the whole context. Cost is therefore calls × context size, and a
+long session costs more at every step. One real build (2026-12) ran six milestones in one
+session: 473 lead calls at 178k average context. Re-reading was 96% of all tokens, and the
+plan limit stopped a worker in the middle of its fixes.
+
+| Limit | Value | When it is passed |
+|---|---|---|
+| Lead context | 150k | finish the current step, write the hand-over, start a new session |
+| Worker context | 100k | do not resume that worker; split the next task |
+| Milestone budget | agreed with the client | say so before going on, with the cause and the options |
+
+The two context limits are starting values. Adjust them from the ledger's token lines.
+
+1. **Budget.** The first milestone has no reliable estimate: measure it and say so. Budget
+   each later milestone from the measured ones and tell the client at its start.
+2. **Measure at every gate, and before each group of workers or long test phase:**
+   `python <skill>/scripts/token_report.py --project DIR --since <last "until" time> --budget M --log M3`
+   The ledger line keeps the end time for the next `--since`.
+3. **One session per milestone.** At its end, or at the lead limit, write
+   `.company/HANDOVER.md`, at most 60 lines: goal, state of each branch, next steps in order,
+   exact commands, decisions still open, client rules, traps. Point to PLAN, ledger and
+   reports instead of repeating them. The client then starts a new session with
+   "read .company/HANDOVER.md and continue".
+4. **Plan limits.** The report cannot see what is left of the client's plan limit. Ask the
+   client to check it before starting several workers, and have workers commit each finished
+   step on their own branch, so a stop loses nothing.
+5. **Unused connectors and skills** are loaded into every call. Suggest that the client turns
+   off the ones the project does not need.

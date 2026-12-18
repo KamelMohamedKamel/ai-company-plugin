@@ -1,7 +1,7 @@
 {
   "name": "kamel-ai-company",
   "displayName": "Kamel AI Company: Multi-Agent Dev Team for Websites, Web Apps & Python Desktop Apps",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Multi-agent software development team for Claude Code: build, test, review and ship websites, landing pages, web apps (FastAPI) and Python desktop GUI apps (PySide6/Qt, Tkinter, installers). A delivery lead dispatches specialised subagents (product owner, architect, UI/UX designer, frontend, backend, desktop, QA testing, security review, DevOps CI/CD, tech writer, code reviewer) through quality gates, with project scaffolds, design-system tokens (DESIGN.md), lint/test gates, plus a studio for promo video (ffmpeg), 3D (Blender), research and desktop automation.",
   "author": {
     "name": "Kamel Mohamed Kamel",

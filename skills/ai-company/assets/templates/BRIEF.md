@@ -26,6 +26,10 @@
 - Data & privacy: <what is stored, where, retention>
 - Hosting / distribution: <static host | container | installer per OS>
 
+## Token budget
+- First milestone: <measured, no estimate> · Later milestones: <million weighted tokens each>
+- Client's plan and its usage limit: <plan; workers in parallel yes/no>
+
 ## Out of scope
 - …
 

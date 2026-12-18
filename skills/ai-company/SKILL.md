@@ -1,5 +1,5 @@
 ---
-name: ai-company
+name: "ai-company"
 description: "Runs Claude as a professional software development company: a delivery lead dispatching specialised agent workers (product owner, architect, UX/UI designer, frontend, backend, Python desktop engineer, QA, security, DevOps/release, technical writer, code reviewer) who hand work to each other through quality gates to ship production-grade websites, web apps and Python desktop software (PySide6/Qt, Tkinter, packaged installers). Also staffs a studio for supporting work (design systems, promo video, 3D, research, desktop-app automation, cost control, remote supervision) modelled on 10 trending GitHub projects. Use it whenever the user wants a website, landing page, web app, Python GUI/desktop app or tool built, rebuilt, packaged or shipped to professional quality, says \"use the team\", \"the company\", \"agents\", \"workers\", or names any of these roles, even if they don't mention the company."
 ---
 
@@ -45,7 +45,8 @@ works (TDD, debugging, verification, probes): `references/company/engineering-pr
      gates G1 and G2 merged into one approval. 0–3 workers.
    - **L, programme**: multi-feature app, web and desktop together, or backend with
      frontend. Full pipeline, one worker per discipline, worktrees.
-   Announce the size, the roster, and whether you will spawn workers, in two or three lines.
+   Announce the size, the roster, whether you will spawn workers, and the token budget, in
+   two or three lines.
 2. **Run the gated pipeline.** No stage starts before the previous gate passes:
    `G1 Brief → G2 Architecture → G3 Design → G4 Build increments → G5 Hardening → G6 Release → G7 Handover`.
    Details, owners and exit criteria are in `operating-model.md`. Greenfield M/L work stops
@@ -61,7 +62,11 @@ works (TDD, debugging, verification, probes): `references/company/engineering-pr
 4. **Integrate and verify yourself.** Re-run `scripts/quality_gate.py` and open, drive or
    screenshot the deliverable. A worker's "done" is a claim. The gate output and your own
    look at the running software are the evidence.
-5. **Hand over once**: what was built, how it was verified (with evidence), how to run it,
+5. **Measure tokens at every gate** (operating-model § 8). Run `scripts/token_report.py`, log the
+   result, and act on each warning before starting the next stage. One session per
+   milestone: write the hand-over and tell the client to continue in a new session. Every
+   model call re-reads the whole context, so a long session is the largest cost there is.
+6. **Hand over once**: what was built, how it was verified (with evidence), how to run it,
    known limits, the next step.
 
 ## Scripts
@@ -77,6 +82,10 @@ works (TDD, debugging, verification, probes): `references/company/engineering-pr
 - `scripts/company.py {init|log|status|review-package} PROJECT …`: the `.company/` workspace
   (git-ignored): the ledger a resumed session reads first, worker briefs/reports, and
   `review-package BASE HEAD --name X` diffs for reviewers.
+- `scripts/token_report.py --project DIR [--since TIME] [--budget M] [--log LABEL]`: calls,
+  average and peak context, and weighted tokens for the lead and each worker, read from
+  local logs. Exit code 2 means a limit or the budget is passed. It cannot see how much of
+  the client's plan limit is left.
 - `scripts/design_tokens.py DESIGN.md {--lint|--css F|--py F|--check F}`: lints DESIGN.md
   (required roles, WCAG contrast) and generates `tokens.css` / Qt `tokens.py`. scaffold.py
   and quality_gate.py call it.
