@@ -45,8 +45,10 @@ checks have a lower bound, and the job smoke-tests the built artifact itself (fr
    client what certificate they need; never handle their private keys in chat.
 4. **Verify the artefact**, not just the source: install on a clean VM/profile, launch,
    run the smoke story, uninstall cleanly. Record size and cold-start time.
-5. **Auto-update** only if the brief asks for it (e.g. check a signed JSON manifest over
-   HTTPS and offer the download, or use a framework updater).
+5. **Update notices** only if the brief asks for it: check a signed JSON manifest over
+   HTTPS and tell the user a new version exists, with a link to its signed installer. The
+   app never downloads, installs or runs an update by itself (security.md); the user
+   chooses to install it.
 
 ## Web deployment
 - Static sites: Netlify / Cloudflare Pages / GitHub Pages. Set cache headers (hashed
